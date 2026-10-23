@@ -8,7 +8,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { EmployeeRequest } from '../../models/EmployeeRequest';
 import { GENDER_OPTIONS } from '../../models/gender';
-import { EmployeeUpdateRequest } from '../../models/Employee';
+import { EmployeeUpdateRequest } from '../../models/employee';
 
 @Component({
   selector: 'app-reactive-form',
