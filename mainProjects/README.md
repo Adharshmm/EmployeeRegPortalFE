@@ -1,26 +1,5 @@
 # mainProjects
 
-# Normal Employee
-Username : tester1234
-Password : Test#1234
-
-Username : arjun.nair
-Password : Arjun@Secure123
-
-Username : aditi.sharma
-Password : Aditi@Pass01
-
-Username : ananya.menon
-Password : P@ssw0rd123
-
-# Project Manager
-Username : ethan.walker
-Password : Ethan@PM2024
-
-# Vice Precident
-Username : james.anderson
-Password : James$VP2024
-
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
 
 ## Development server
