@@ -9,7 +9,7 @@ import { Employee, EmployeeUpdateRequest } from '../../models/employee';
 })
 export class EmployeeService {
 
-  apiurl: string = "http://localhost:5049/api/EmployeeManagementSystem";
+  apiurl: string = "https://employeeregportalbe-1.onrender.com/api/EmployeeManagementSystem";
 
   constructor(private http: HttpClient) { }
 
