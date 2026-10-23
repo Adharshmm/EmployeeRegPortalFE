@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { EmployeeRequest } from '../../models/EmployeeRequest';
 import { Observable } from 'rxjs';
-import { Employee, EmployeeUpdateRequest } from '../../models/Employee';
+import { Employee, EmployeeUpdateRequest } from '../../models/employee';
 
 @Injectable({
   providedIn: 'root'
