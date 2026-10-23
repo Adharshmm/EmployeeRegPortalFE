@@ -13,7 +13,7 @@ export class ProjectWorklogService {
 
   getProjectList(): Observable<any> {
     let id = this.loginServ.getUserId()
-    return this.http.get<any>(`http://localhost:5049/api/ProjectDropdown/${id}`);
+    return this.http.get<any>(`https://employeeregportalbe-1.onrender.com/api/ProjectDropdown/${id}`);
   }
 
   
@@ -24,7 +24,7 @@ export class ProjectWorklogService {
     if (projectId != null) {
       params.projectId = projectId;
     }
-    return this.http.get<TaskWorkLog[]>('http://localhost:5049/api/ProjectReports/TaskWorkLog', { params })
+    return this.http.get<TaskWorkLog[]>('https://employeeregportalbe-1.onrender.com/api/ProjectReports/TaskWorkLog', { params })
   }
   getProjectBillableHours(startDate: string, endDate: string, projectId?: number | null): Observable<ProjectLog[]> {
     let id = this.loginServ.getUserId()
@@ -33,6 +33,6 @@ export class ProjectWorklogService {
     if (projectId != null) {
       params.projectId = projectId;
     }
-    return this.http.get<ProjectLog[]>('http://localhost:5049/api/ProjectReports/ProjectBillableHours', { params })
+    return this.http.get<ProjectLog[]>('https://employeeregportalbe-1.onrender.com/api/ProjectReports/ProjectBillableHours', { params })
   }
 }
