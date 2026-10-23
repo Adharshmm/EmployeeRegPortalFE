@@ -19,7 +19,7 @@ export class EmployeeService {
 
   getPaged(pageSize: number, page: number, sortBy = 'firstname', dir = 'asc') {
     return this.http.get<Employee[]>(
-      `http://localhost:5049/api/EmployeeManagementSystem/paged/${pageSize}/${page}/${sortBy}/${dir}`
+      `https://employeeregportalbe-1.onrender.com/api/EmployeeManagementSystem/paged/${pageSize}/${page}/${sortBy}/${dir}`
     );
   }
 
