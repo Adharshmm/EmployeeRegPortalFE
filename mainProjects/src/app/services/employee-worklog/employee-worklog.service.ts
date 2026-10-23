@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class EmployeeWorklogService {
 
-  baseurl: string = "http://localhost:5049/api/EmployeeReports"
+  baseurl: string = "https://employeeregportalbe-1.onrender.com/api/EmployeeReports"
 
   constructor() { }
 
