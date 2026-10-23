@@ -12,7 +12,7 @@ export class WorklogFormService {
 
   private http = inject(HttpClient);
   private logServ = inject(LoginService);
-  baseUrl = "http://localhost:5049/api/WorklogForm";
+  baseUrl = "https://employeeregportalbe-1.onrender.com/api/WorklogForm";
 
   getProjects(){
     let employeeId = this.logServ.getUserId()
@@ -20,7 +20,7 @@ export class WorklogFormService {
   }
 
   getTasksByProject(projectId:number){
-    return this.http.get<any[]>(`http://localhost:5049/api/TaskDropdown/byProject/${projectId}`);
+    return this.http.get<any[]>(`https://employeeregportalbe-1.onrender.com/api/TaskDropdown/byProject/${projectId}`);
   }
 
   addWorklog(worklog: WorklogRequest){
