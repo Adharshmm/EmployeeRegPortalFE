@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal } from "@angular/core";
 import { EmployeeCardComponent } from "../employee-card/employee-card.component";
 import { EmployeeService } from "../../services/employee/employee.service";
-import { Employee } from "../../models/Employee";
+import { Employee } from "../../models/employee";
 
 
 @Component({
