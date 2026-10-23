@@ -2,7 +2,7 @@ import { Component, input, signal, OnDestroy, inject, output } from '@angular/co
 import { AsyncPipe, DatePipe } from '@angular/common';
 import { Gender } from '../../models/gender';
 import { RouterLink } from '@angular/router';
-import { Employee } from '../../models/Employee';
+import { Employee } from '../../models/employee';
 import { EmployeeService } from '../../services/employee/employee.service';
 import { LoginService } from '../../services/login/login.service';
 
