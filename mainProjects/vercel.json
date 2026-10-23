@@ -1,0 +1,8 @@
+{
+  "ewrites":[
+    {
+      "source":/(.*),
+      "destination":"/index.html"
+    }
+  ]
+}
