@@ -1,0 +1,217 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap");
+
+i{
+  color: #97617afa;
+}
+
+.custom-navbar {
+  background-color: #111;
+  padding: 15px 0;
+  font-family: "Montserrat", sans-serif;
+}
+
+.custom-navbar .navbar-brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.custom-navbar .nav-link {
+  color: #fff;
+  font-size: 16px;
+  padding: 6px 15px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active,
+.custom-navbar .nav-link.show {
+  color: white;
+}
+
+/* underline hover effect (normal links only, so it doesn't clash
+   with Bootstrap's dropdown arrow which also uses ::after) */
+.custom-navbar .nav-link:not(.dropdown-toggle)::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background-color: #723a52;
+  transition: width 0.3s;
+}
+
+.custom-navbar .nav-link:not(.dropdown-toggle):hover::after,
+.custom-navbar .nav-link:not(.dropdown-toggle).active::after {
+  width: 100%;
+}
+
+/* dropdown menu styling to match the theme */
+.custom-navbar .dropdown-menu {
+  background-color: #1a1a1a;
+  border: none;
+  border-top: 2px solid #723a52;
+  border-radius: 0 0 6px 6px;
+  margin-top: 8px;
+}
+
+.custom-navbar .dropdown-item {
+  color: #fff;
+  font-size: 15px;
+  padding: 8px 20px;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.custom-navbar .dropdown-item:hover,
+.custom-navbar .dropdown-item:focus {
+  color: #c08aa3;
+  background-color: #222;
+}
+
+.custom-navbar .dropdown-item.active {
+  color: #fff;
+  background-color: #723a52;
+}
+
+/* hamburger icon border for dark navbar */
+.custom-navbar .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* LogOff button spacing */
+.custom-navbar .btn {
+  margin-top: 6px;
+}
+
+@media (min-width: 992px) {
+  .custom-navbar .btn {
+    margin-top: 0;
+  }
+}
+
+
+user-menu {
+    --brand-900: #4f2537;      /* navbar / dark avatar */
+    --brand-300: #d9a9bd;      /* light avatar */
+    --brand-50:  #f6eef2;      /* card top tint */
+    --gold:      #a9873a;      /* role badge */
+    --logout:    #723a52;
+    --ink:       #2f1521;
+    --muted:     #8a7380;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---------- Avatar ---------- */
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 50%;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.avatar-sm { width: 32px; height: 32px; font-size: 0.82rem; background: #723a52;  border: 1px solid #723a52;  color: white; }
+.avatar-lg { width: 56px; height: 56px; font-size: 1.05rem; background: #723a52;  border: 1px solid #723a52; color: #fff; }
+
+/* ---------- Trigger pill ---------- */
+.user-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 6px;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+.user-trigger:hover,
+.user-trigger[aria-expanded='true'] {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+.user-trigger:focus-visible { outline: 3px solid #723a52; outline-offset: 2px; }
+.user-trigger-name { font-weight: 600; }
+.chevron { transition: transform 0.2s; transform: rotate(180deg); }
+.user-trigger[aria-expanded='true'] .chevron { transform: rotate(0deg); }
+
+/* ---------- Dropdown card ---------- */
+.user-card {
+    width: 300px;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(79, 37, 55, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(79, 37, 55, 0.22);
+}
+
+.user-card-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 20px;
+    background: var(--brand-50);
+    border-bottom: 1px solid rgba(79, 37, 55, 0.1);
+}
+
+.user-name  { font-size: 1.1rem; font-weight: 700; color: white; line-height: 1.2; }
+.user-email { margin: 2px 0 8px; font-size: 0.80rem; color: white; }
+
+.role-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    border: 1.5px solid #723a52;
+    border-radius: 999px;
+}
+
+/* ---------- Logout ---------- */
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 22px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--logout);
+    background: white;
+    border: 0;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+.logout-btn:hover { background: #723a52; color: white; }
+.logout-btn:focus-visible { outline: 3px solid rgba(114, 58, 82, 0.35); outline-offset: -3px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .user-menu * { transition: none !important; }
+}
+/*  */
+
+/* NEW: Underline hover effect for dropdown links */
+.custom-navbar .nav-link.dropdown-toggle {
+  position: relative; /* Anchors the absolute underline */
+}
+ 
+.custom-navbar .nav-link.dropdown-toggle::before {
+  content: "";
+  position: absolute;
+  bottom: 0; /* Positions the line at the bottom of the link */
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #723a52;
+  transition: width 0.3s;
+}
+ 
+.custom-navbar .nav-link.dropdown-toggle:hover::before,
+.custom-navbar .nav-item.show .nav-link.dropdown-toggle::before {
+  width: 100%; /* Keeps the underline active when hover or when menu is open */
+}

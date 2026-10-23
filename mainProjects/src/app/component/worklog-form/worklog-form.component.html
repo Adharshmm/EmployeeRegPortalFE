@@ -1,0 +1,147 @@
+<div class="container-fluid p-3 timesheet-container">
+    <form class="mt-2 timesheet-form row g-3 align-items-end" [formGroup]="worklogForm" (ngSubmit)="onSubmit()">
+
+        <div class="col-12 col-sm-6 col-lg-auto">
+            <label class="form-label">Date</label>
+            <input type="date" formControlName="WorkLogDate" name="WorkLogDate" [min]="minDate" [max]="maxDate"
+                class="form-control" (change)="onDateChange()">
+            @if (worklogForm.controls.WorkLogDate.errors?.['tooOld']) {
+            <small class="text-danger">Date cannot be older than 7 days.</small>
+            }
+            @if (worklogForm.controls.WorkLogDate.errors?.['futureDate']) {
+            <small class="text-danger">Future dates are not allowed.</small>
+            }
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-auto">
+            <label class="form-label">Project</label>
+            <select formControlName="ProjectID" name="ProjectID" class="form-select" (change)="onProjectChange()">
+                <option [ngValue]="null" disabled>Project</option>
+                @for (p of projects(); track p.projectId) {
+                <option [ngValue]="p.projectId">{{ p.name }}</option>
+                }
+            </select>
+            <div class="text-danger">
+                @if(worklogForm.controls['ProjectID'].hasError('required') &&
+                worklogForm.controls['ProjectID'].touched){
+                <span>This Is Required</span>
+                }
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-auto">
+            <label class="form-label">Task</label>
+            <select formControlName="TaskID" name="TaskID" class="form-select">
+                <option [ngValue]="null" disabled>Task</option>
+                @for (t of tasks(); track t.taskId) {
+                <option [ngValue]="t.taskId">{{ t.title }}</option>
+                }
+            </select>
+            <div class="text-danger">
+                @if(worklogForm.controls['TaskID'].hasError('required') &&
+                worklogForm.controls['TaskID'].touched){
+                <span>This Is Required</span>
+                }
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg">
+            <label class="form-label">Details</label>
+            <input type="text" formControlName="Details" name="Details" class="form-control"
+                placeholder="Enter details">
+            @if(worklogForm.controls['Details'].touched && worklogForm.controls['Details'].errors){
+            <div class="text-danger">
+                @if(worklogForm.controls['Details'].hasError('required')){
+                <span>This Is Required</span>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="col-6 col-sm-4 col-lg-auto">
+            <label class="form-label">Hours</label>
+            <input type="number" formControlName="Workhours" name="Workhours" step="0.1"
+                class="form-control hours-input" placeholder="Hours">
+            @if(worklogForm.controls['Workhours'].touched && worklogForm.controls['Workhours'].errors){
+            <div class="text-danger">
+                @if(worklogForm.controls['Workhours'].hasError('required')){
+                <span>This Is Required</span>
+                }
+                @if(worklogForm.controls['Workhours'].hasError('min')){
+                <span>Must be greater than 0</span>
+                }
+                @if(worklogForm.controls['Workhours'].hasError('max')){
+                <span>Cannot be more than 4.</span>
+                }
+            </div>
+            }
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-auto">
+            <label class="form-label">Work Type</label>
+            <div class="work-type-box">
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" formControlName="IsUnbillable" name="IsUnbillable"
+                        id="billable" [value]="0">
+                    <label class="form-check-label" for="billable">Billable</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" formControlName="IsUnbillable" name="IsUnbillable"
+                        id="unbillable" [value]="1">
+                    <label class="form-check-label" for="unbillable">Unbillable</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-auto">
+            <button type="submit" class="btn btn-danger rounded-pill px-4 w-100 submit-btn">
+                Submit
+            </button>
+        </div>
+    </form>
+
+    <div class="table-responsive mt-4 timesheet-table-wrapper">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Project</th>
+                    <th>Task</th>
+                    <th>Details</th>
+                    <th>Hours</th>
+                    <th class="border-0 text-center"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (row of worklogs(); track row.workLogID) {
+                <tr>
+                    <td>{{ row.projectName }}</td>
+                    <td>{{ row.taskTitle }}</td>
+                    <td>{{ row.details }}</td>
+                    <td [class.text-danger]="row.isUnbillable" [class.text-success]="!row.isUnbillable">
+                        {{ row.hours }}
+                    </td>
+                    <td class="border-0 text-center">
+                        <button type="button" class="btn btn-link text-danger p-0 delete-btn"
+                            (click)="onDelete(row)">X</button>
+                    </td>
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="5" class="text-center empty-row">
+                        No worklogs for this date.
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="hours-summary d-flex flex-column flex-md-row justify-content-end gap-3 gap-md-4 mt-3">
+        <span>Total Billable Hours:
+            <b class="text-success">{{ billableTotal() }} {{ billableTotal() === 1 ? 'Hour' : 'Hours' }}</b>
+        </span>
+        <span>Total Unbillable Hours:
+            <b class="text-danger">{{ unbillableTotal() }} {{ unbillableTotal() === 1 ? 'Hour' : 'Hours' }}</b>
+        </span>
+    </div>
+</div>

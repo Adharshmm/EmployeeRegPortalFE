@@ -1,0 +1,307 @@
+<div class="container-fluid report-container px-3 px-md-4 py-4">
+
+    <div class="report-header mb-4">
+        <div>
+            <h3 class="report-title">Project Work Report</h3>
+            <p class="report-subtitle mb-0">
+                View project work hours and task-wise breakdown.
+            </p>
+        </div>
+
+        <div class="header-icon">
+            <i class="bi bi-kanban"></i>
+        </div>
+    </div>
+
+    <div class="filter-card mb-4">
+
+        <div class="filter-heading">
+            <div class="filter-icon">
+                <i class="bi bi-calendar3"></i>
+            </div>
+
+            <div>
+                <h6 class="mb-1">Filter Report</h6>
+                <small>Select a date range and project.</small>
+            </div>
+        </div>
+
+        <form class="row g-3 align-items-start" [formGroup]="reportForm" (ngSubmit)="onSubmit()">
+
+            <div class="col-12 col-md-6 col-lg-3 date-field">
+                <label for="datepicker1" class="form-label">
+                    From Date
+                </label>
+
+                <input [max]="today" formControlName="startDate" type="date" class="form-control report-input"
+                    id="datepicker1" autocomplete="off">
+
+                @if (
+                reportForm.get('startDate')?.touched &&
+                reportForm.get('startDate')?.hasError('required')
+                ) {
+                <span class="error-message">
+                    <i class="bi bi-exclamation-circle me-1"></i>
+                    This field is required.
+                </span>
+                }
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3 date-field">
+                <label for="datepicker2" class="form-label">
+                    To Date
+                </label>
+
+                <input [max]="today" formControlName="endDate" type="date" class="form-control report-input"
+                    id="datepicker2" autocomplete="off">
+
+                @if (
+                reportForm.get('endDate')?.touched &&
+                reportForm.get('endDate')?.hasError('required')
+                ) {
+                <span class="error-message">
+                    <i class="bi bi-exclamation-circle me-1"></i>
+                    This field is required.
+                </span>
+                }
+
+                @if (
+                reportForm.hasError('dateRangeInvalid') &&
+                reportForm.get('endDate')?.touched
+                ) {
+                <span class="error-message">
+                    <i class="bi bi-exclamation-circle me-1"></i>
+                    End date must be on or after start date.
+                </span>
+                }
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <label for="projectId" class="form-label">
+                    Project
+                </label>
+
+                <select id="projectId" class="form-select report-input" formControlName="projectId">
+
+                    <option [ngValue]="null">All Projects</option>
+
+                    @if (projectData) {
+                    @for (project of projectData; track $index) {
+                    <option [ngValue]="project.projectId">
+                        {{ project.name }}
+                    </option>
+                    }
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3 filter-button-col">
+                <button type="submit" class="btn report-submit-btn">
+
+                    <i class="bi bi-search me-2"></i>
+                    Find Report
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="report-card">
+
+        <div class="report-card-header">
+            <div>
+                <h5 class="mb-1">Project Summary</h5>
+                <p class="mb-0">
+                    Project hours with task details
+                </p>
+            </div>
+
+            <div class="report-header-icon">
+                <i class="bi bi-bar-chart-line"></i>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table report-table align-middle mb-0">
+
+                <thead>
+                    <tr class="text-center fs-3">
+                        <th class="expand-column"></th>
+                        <th>Project ID</th>
+                        <th class="text-start">Project Name</th>
+                        <th>Billable Hours</th>
+                        <th>Unbillable Hours</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (
+                    projectBillHoursData == null ||
+                    projectBillHoursData.length === 0
+                    ) {
+                    <tr>
+                        <td colspan="5" class="empty-state">
+                            <div class="empty-icon">
+                                <i class="bi bi-folder2-open"></i>
+                            </div>
+
+                            <h6>No Data Found</h6>
+
+                            <p class="mb-0">
+                                Select your filters and find a report.
+                            </p>
+                        </td>
+                    </tr>
+                    }
+
+                    @for (
+                    billHrs of projectBillHoursData;
+                    track $index
+                    ) {
+                    <tr class="employee-row text-center">
+                        <td>
+                            <button type="button" class="expand-btn" [attr.aria-label]="
+                                        expandedProjectId === billHrs.projectId
+                                            ? 'Collapse project tasks'
+                                            : 'Expand project tasks'
+                                    " [attr.aria-expanded]="
+                                        expandedProjectId === billHrs.projectId
+                                    " (click)="viewTaskInfo(billHrs.projectId)">
+
+                                <i class="bi" [class.bi-plus-lg]="
+                                            expandedProjectId !== billHrs.projectId
+                                        " [class.bi-dash-lg]="
+                                            expandedProjectId === billHrs.projectId
+                                        ">
+                                </i>
+                            </button>
+                        </td>
+
+                        <td class="id-cell">
+                            {{ billHrs.projectId }}
+                        </td>
+
+                        <td class="text-start employee-name">
+                            <i class="bi bi-kanban me-2 employee-icon"></i>
+                            {{ billHrs.name }}
+                        </td>
+
+                        <td>
+                            <span class="hours-value billable-value">
+                                {{ billHrs.billableHours }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="hours-value unbillable-value">
+                                {{ billHrs.unbillableHours }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    @if (expandedProjectId === billHrs.projectId) {
+                    <tr class="details-row">
+                        <td colspan="5" class="details-cell">
+
+                            <div class="details-wrapper">
+
+                                <div class="details-heading">
+                                    <i class="bi bi-list-task me-2"></i>
+                                    Task Breakdown
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table project-table align-middle mb-0">
+
+                                        <thead>
+                                            <tr class="text-center">
+                                                <th>Task ID</th>
+                                                <th class="text-start">
+                                                    Task Name
+                                                </th>
+                                                <th>Billable Hours</th>
+                                                <th>Unbillable Hours</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            @for (
+                                            task of tasksBillHoursData;
+                                            track $index
+                                            ) {
+                                            <tr class="text-center">
+
+                                                <td class=" project-name">
+                                                    {{ task.taskId }}
+                                                </td>
+                                                <td class="text-start project-name">
+                                                    <i class="bi bi-check2-square me-2 task-icon"></i>
+                                                    {{ task.taskName }}
+                                                </td>
+
+                                                <td>
+                                                    <span class="hours-value billable-value">
+                                                        {{ task.billableHours }}
+                                                    </span>
+                                                </td>
+
+                                                <td>
+                                                    <span class="hours-value unbillable-value">
+                                                        {{ task.unbillableHours }}
+                                                    </span>
+                                                </td>
+
+                                            </tr>
+                                            }
+                                            @if(tasksBillHoursData != null){
+                                            <tr class="text-center">
+
+                                                <td class=" project-name fw-bold" colspan="2">
+                                                    Summary
+                                                </td>
+
+                                                <td>
+                                                    <span class="hours-value billable-value">
+                                                        {{ billHrs.billableHours }}
+                                                    </span>
+                                                </td>
+
+                                                <td>
+                                                    <span class="hours-value unbillable-value">
+                                                        {{ billHrs.unbillableHours }}
+                                                    </span>
+                                                </td>
+
+                                            </tr>
+                                            }
+
+                                            @if (
+                                            tasksBillHoursData == null ||
+                                            tasksBillHoursData.length === 0
+                                            ) {
+                                            <tr>
+                                                <td colspan="3" class="empty-task-state">
+                                                    <i class="bi bi-inbox me-2"></i>
+                                                    No tasks found for this project.
+                                                </td>
+                                            </tr>
+                                            }
+                                        </tbody>
+
+                                    </table>
+                                </div>
+
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                    }
+
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>

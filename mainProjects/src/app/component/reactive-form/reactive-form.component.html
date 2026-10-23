@@ -1,0 +1,261 @@
+<div class="card">
+  <div class="side">
+    <div class="blob-orange"></div>
+    <div class="blob-pink"></div>
+    <div class="dots"><span></span><span></span></div>
+    <h2>Employee<br>Onboarding</h2>
+    <p>Fill in the employee's personal, contact and job details to add them to the system.</p>
+  </div>
+
+  <div class="main">
+    <h1>{{ isEdit ? 'Edit Employee' : '' }}</h1>
+    <div class="subtitle">
+      {{ isEdit ? "Update the employee's details below." : "" }}
+    </div>
+
+    @if (message()) {
+    <div class="alert" [class.alert-success]="message()!.type === 'success'"
+      [class.alert-error]="message()!.type === 'error'">
+      {{ message()!.text }}
+    </div>
+    }
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="grid">
+
+        <div class="section-title">Personal Details</div>
+
+        <div class="field">
+          <label>First Name</label>
+          <input type="text" formControlName="firstName">
+          @if(userForm.controls['firstName'].touched && userForm.controls['firstName'].errors){
+          <div class="text-danger">
+            @if(userForm.controls['firstName'].hasError('required')){
+            <span>This Is Required</span>
+            }
+            @if(userForm.controls['firstName'].hasError('maxlength')){
+            <span>Max 50 char required.</span>
+            }
+          </div>
+          }
+        </div>
+        <div class="field">
+          <label>Last Name</label>
+          <input type="text" formControlName="lastName">
+          @if(userForm.controls['lastName'].touched && userForm.controls['lastName'].errors){
+          <div class="text-danger">
+            @if(userForm.controls['lastName'].hasError('required')){
+            <span>This Is Required</span>
+            }
+            @if(userForm.controls['lastName'].hasError('maxlength')){
+            <span>Max 50 char required.</span>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="field">
+          <label>Date of Birth</label>
+          <input type="date" formControlName="dateOfBirth">
+          <div class="text-danger">
+            @if(userForm.controls['dateOfBirth'].hasError('required') && userForm.controls['dateOfBirth'].touched){
+            <span>This Is Required</span>
+            }
+          </div>
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <div class="radio-group">
+            @for (g of genderOptions; track g.value) {
+            <label class="radio-option">
+              <input type="radio" formControlName="gender" [value]="g.value"> {{ g.label }}
+            </label>
+            }
+          </div>
+          <div class="text-danger">
+            @if(userForm.controls['gender'].hasError('required') && userForm.controls['gender'].touched){
+            <span>This Is Required</span>
+            }
+          </div>
+        </div>
+
+        <div class="section-title">Contact Details</div>
+
+        <div class="field">
+          <label>Personal Email</label>
+          <input type="email" formControlName="personalEmail">
+          @if(userForm.controls['personalEmail'].touched && userForm.controls['personalEmail'].errors){
+          <div class="text-danger">
+            @if(userForm.controls['personalEmail'].hasError('required')){
+            <span>This Is Required</span>
+            }
+            @if(userForm.controls['personalEmail'].hasError('email')){
+            <span>Enter a valid email address.</span>
+            }
+            @if(userForm.controls['personalEmail'].hasError('maxlength')){
+            <span>Max 100 char required.</span>
+            }
+          </div>
+          }
+        </div>
+        <div class="field">
+          <label>Mobile Number</label>
+          <input type="text" formControlName="mobileNumber">
+          @if(userForm.controls['mobileNumber'].touched && userForm.controls['mobileNumber'].errors){
+          <div class="text-danger">
+            @if(userForm.controls['mobileNumber'].hasError('required')){
+            <span>This Is Required</span>
+            }
+            @if(userForm.controls['mobileNumber'].hasError('maxlength')){
+            <span>Max 20 char required.</span>
+            }
+          </div>
+          }
+        </div>
+        <div class="field full">
+          <label>Postal Address</label>
+          <input type="text" formControlName="postalAddress">
+          @if(userForm.controls['postalAddress'].touched && userForm.controls['postalAddress'].errors){
+          <div class="text-danger">
+            @if(userForm.controls['postalAddress'].hasError('required')){
+            <span>This Is Required</span>
+            }
+            @if(userForm.controls['postalAddress'].hasError('maxlength')){
+            <span>Max 250 char required.</span>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="field">
+          <label>Country</label>
+          <select formControlName="country">
+            <option value="">Select country</option>
+            @for (c of countries; track c) {
+            <option [value]="c">{{ c }}</option>
+            }
+          </select>
+          <div class="text-danger">
+            @if(userForm.controls['country'].hasError('required') && userForm.controls['country'].touched){
+            <span>This Is Required</span>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label>City</label>
+          <select formControlName="city">
+            <option value="">Select city</option>
+            @for (cityName of cities; track cityName) {
+            <option [value]="cityName">{{ cityName }}</option>
+            }
+          </select>
+          <div class="text-danger">
+            @if(userForm.controls['city'].hasError('required') && userForm.controls['city'].touched){
+            <span>This Is Required</span>
+            }
+          </div>
+        </div>
+
+        <div class="section-title">Job Details</div>
+
+        <div class="field">
+          <label>Designation</label>
+          <select formControlName="designation">
+            <option value="">Select designation</option>
+            @for (d of designations; track d) {
+            <option [value]="d">{{ d }}</option>
+            }
+          </select>
+          <div class="text-danger">
+            @if(userForm.controls['designation'].hasError('required') && userForm.controls['designation'].touched){
+            <span>This Is Required</span>
+            }
+          </div>
+        </div>
+        <div class="field">
+          <label>Basic Pay</label>
+          <input type="number" formControlName="basicPay">
+          @if(userForm.controls['basicPay'].touched && userForm.controls['basicPay'].errors){
+          <div class="text-danger">
+            @if(userForm.controls['basicPay'].hasError('required')){
+            <span>This Is Required</span>
+            }
+            @if(userForm.controls['basicPay'].hasError('min')){
+            <span>Minimum is 5000.</span>
+            }
+            @if(userForm.controls['basicPay'].hasError('max')){
+            <span>Maximum is 50000.</span>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="field full">
+          <label>Needs Transportation?</label>
+          <div class="switch-wrap" style="width:fit-content;">
+            <label class="switch">
+              <input type="checkbox" formControlName="needsTransportation">
+              <span class="slider"></span>
+            </label>
+            <span style="font-size:14px;color:#38406b;">Yes, provide transportation</span>
+          </div>
+        </div>
+
+        <div class="section-title">Account Setup</div>
+
+        <div class="field full">
+          <label>Username</label>
+          <input type="text" formControlName="username">
+          @if(userForm.controls['username'].touched && userForm.controls['username'].errors){
+          <div class="text-danger">
+            @if(userForm.controls['username'].hasError('required')){
+            <span>This Is Required</span>
+            }
+            @if(userForm.controls['username'].hasError('maxlength')){
+            <span>Max 15 char required.</span>
+            }
+          </div>
+          }
+        </div>
+        @if (!isEdit) {
+        <div class="field">
+          <label>Password</label>
+          <input type="password" formControlName="password">
+          @if(userForm.controls['password'].touched && userForm.controls['password'].errors){
+          <div class="text-danger">
+            @if(userForm.controls['password'].hasError('required')){
+            <span>This Is Required</span>
+            }
+            @if(userForm.controls['password'].hasError('pattern')){
+            <span>Use at least 6 characters with an upper-case letter, a lower-case letter, a number and a special
+              character.</span>
+            }
+          </div>
+          }
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password" formControlName="confirmPaswd">
+          @if(userForm.controls['confirmPaswd'].touched){
+          <div class="text-danger">
+            @if(userForm.controls['confirmPaswd'].hasError('required')){
+            <span>This Is Required</span>
+            } @else if(userForm.hasError('mismatch')){
+            <span>Passwords do not match.</span>
+            }
+          </div>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit" [disabled]="isSubmitting()">
+          {{ isSubmitting() ? 'Saving...' : (isEdit ? 'Update Employee' : 'Register Employee') }}
+        </button>
+      </div>
+    </form>
+
+  </div>
+</div>

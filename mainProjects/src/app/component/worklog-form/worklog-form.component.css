@@ -1,0 +1,150 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+:host {
+  --primary: #723a52;
+  --primary-dark: #4f2537;
+  --tint: #f3e6ed;
+  --bg: #f9f3f6;
+  --border: #eadce3;
+  --text: #2f1521;
+  --text-muted: #6e5a66;
+
+  display: block;
+  background: var(--bg);
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.timesheet-container {
+  color: var(--text);
+  min-height: 70vh;
+}
+
+.timesheet-form {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(79, 37, 55, 0.08);
+}
+
+.timesheet-form .form-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.timesheet-form .form-control,
+.timesheet-form .form-select {
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.timesheet-form .form-control:focus,
+.timesheet-form .form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(114, 58, 82, 0.15);
+}
+
+.timesheet-form .form-check-input {
+  cursor: pointer;
+}
+
+.timesheet-form .form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.work-type-box {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.submit-btn {
+  min-height: 42px;
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.hours-input {
+  min-width: 90px;
+}
+
+.timesheet-table-wrapper {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(79, 37, 55, 0.08);
+}
+
+.timesheet-table-wrapper .table {
+  margin-bottom: 0;
+}
+
+.timesheet-table-wrapper thead th {
+  padding: 14px 16px;
+  color: #fff;
+  background-color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.timesheet-table-wrapper tbody td {
+  padding: 13px 16px;
+  border-color: var(--border);
+}
+
+.timesheet-table-wrapper tbody tr:hover td {
+  background-color: var(--bg);
+}
+
+.delete-btn {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.delete-btn:hover {
+  color: var(--primary-dark) !important;
+}
+
+.empty-row {
+  padding: 28px !important;
+  color: var(--text-muted);
+}
+
+.hours-summary {
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+@media (max-width: 576px) {
+  .timesheet-form {
+    padding: 15px;
+  }
+
+  .timesheet-table-wrapper .table {
+    min-width: 600px;
+  }
+
+  .hours-summary {
+    align-items: flex-start;
+  }
+}

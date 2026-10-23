@@ -1,0 +1,21 @@
+<div class="page-header">
+  <h1>Meet the Team</h1>
+  <p>The people behind our organization.</p>
+  <div class="underline"></div>
+</div>
+
+<div class="list-content">
+  <div class="card-grid">
+    @for (emp of employees(); track emp.employeeId) {
+      <app-employee-card [employee]="emp" (deleteRequested)="onDelete($event)"/>
+    } @empty {
+      <p>No employees found.</p>
+    }
+  </div>
+
+  <div class="pager">
+    <button (click)="prev()" [disabled]="currentPage() === 1">Previous</button>
+    <span>Page {{ currentPage() }}</span>
+    <button (click)="next()" [disabled]="!hasNext()">Next</button>
+  </div>
+</div>

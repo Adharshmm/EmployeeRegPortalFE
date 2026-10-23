@@ -1,0 +1,202 @@
+<div class="card">
+  <div class="side">
+    <div class="blob-orange"></div>
+    <div class="blob-pink"></div>
+    <div class="dots"><span></span><span></span></div>
+    <h2>Employee<br>Onboarding</h2>
+    <p>Fill in the employee's personal, contact and job details to add them to the system.</p>
+  </div>
+
+  <div class="main">
+    <h1>Employee Registration</h1>
+    <div class="subtitle">Please provide the employee's details below to complete registration.</div>
+
+    <form #form="ngForm" (ngSubmit)="onSave(form)">
+      <div class="grid">
+
+        <div class="section-title">Personal Details</div>
+
+        <div class="field">
+          <label>First Name</label>
+          <input type="text" required maxlength="50" #fName="ngModel" [(ngModel)]="userObj.firstName" name="firstName">
+          <div class="text-danger">
+            <span *ngIf="fName.errors?.['required'] && (fName.touched || form.submitted)">This is required.</span>
+            <span *ngIf="fName.errors?.['maxlength'] && (fName.touched || form.submitted)">Max 50 char required.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Last Name</label>
+          <input type="text" required maxlength="50" #lName="ngModel" [(ngModel)]="userObj.lastName" name="lastName">
+          <div class="text-danger">
+            <span *ngIf="lName.errors?.['required'] && (lName.touched || form.submitted)">This is required.</span>
+            <span *ngIf="lName.errors?.['maxlength'] && (lName.touched || form.submitted)">Max 50 char required.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Date of Birth</label>
+          <input type="date" required #dob="ngModel" [(ngModel)]="userObj.dateofBirth" name="dateofBirth">
+          <div class="text-danger">
+            <span *ngIf="dob.errors?.['required'] && (dob.touched || form.submitted)">This is required.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" #gender="ngModel" required value="Male"
+                [(ngModel)]="userObj.gender" name="gender"> Male</label>
+            <label class="radio-option"><input type="radio" required value="Female" [(ngModel)]="userObj.gender"
+                name="gender">
+              Female</label>
+            <label class="radio-option"><input type="radio" required value="Others" [(ngModel)]="userObj.gender"
+                name="gender">
+              Others</label>
+          </div>
+          <div class="text-danger">
+            <span *ngIf="gender.errors?.['required'] && (gender.touched || form.submitted)">Please select a gender.</span>
+          </div>
+        </div>
+
+        <div class="section-title">Contact Details</div>
+
+        <div class="field">
+          <label>Personal Email</label>
+          <input type="email" required pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9\-]+(\.[a-zA-Z0-9\-]+)*\.[a-zA-Z]{2,}" maxlength="100" #mail="ngModel" [(ngModel)]="userObj.personalEmail"
+            name="personalEmail">
+          <div class="text-danger">
+            <span *ngIf="mail.errors?.['required'] && (mail.touched || form.submitted)">Email is required.</span>
+            <span *ngIf="mail.errors?.['pattern'] && (mail.touched || form.submitted)">Enter a valid email address.</span>
+            <span *ngIf="mail.errors?.['maxlength'] && (mail.touched || form.submitted)">Max 100 char required.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Mobile Number</label>
+          <input type="text" required maxlength="20" #mob="ngModel" [(ngModel)]="userObj.mobileNumber"
+            name="mobileNumber">
+          <div class="text-danger">
+            <span *ngIf="mob.errors?.['required'] && (mob.touched || form.submitted)">This is required.</span>
+            <span *ngIf="mob.errors?.['maxlength'] && (mob.touched || form.submitted)">Max 20 char required.</span>
+          </div>
+
+        </div>
+
+        <div class="field full">
+          <label>Postal Address</label>
+          <input type="text" required maxlength="250" #address="ngModel" [(ngModel)]="userObj.postalAddress"
+            name="postalAddress">
+          <div class="text-danger">
+            <span *ngIf="address.errors?.['required'] && (address.touched || form.submitted)">This is required.</span>
+            <span *ngIf="address.errors?.['maxlength'] && (address.touched || form.submitted)">Max 250 char required.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Country</label>
+          <select required #country="ngModel" [(ngModel)]="userObj.country" (ngModelChange)="userObj.city = ''"
+            name="country">
+            <option value="">Select country</option>
+            <option value="United States">United States</option>
+            <option value="India">India</option>
+            <option value="United Kingdom">United Kingdom</option>
+          </select>
+          <div class="text-danger">
+            <span *ngIf="country.errors?.['required'] && (country.touched || form.submitted)">Please select a country.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>City</label>
+          <select #city="ngModel" required [(ngModel)]="userObj.city" name="city">
+            <option value="" disabled>Select City</option>
+            @for (cityName of cities; track cityName) {
+            <option [value]="cityName">{{ cityName }}</option>
+            }
+          </select>
+          <div class="text-danger">
+            <span *ngIf="city.errors?.['required'] && (city.touched || form.submitted)">This is required.</span>
+          </div>
+        </div>
+
+        <div class="section-title">Job Details</div>
+
+        <div class="field">
+          <label>Designation</label>
+          <select required #role="ngModel" [(ngModel)]="userObj.designation" name="designation">
+            <option value="">Select designation</option>
+            @for (d of designations; track d) {
+            <option [value]="d">{{ d }}</option>
+            }
+          </select>
+          <div class="text-danger">
+            <span *ngIf="role.errors?.['required'] && (role.touched || form.submitted)">Please select a
+              designation.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Basic Pay</label>
+          <input type="number" required min="5000" max="50000" #sal="ngModel" [(ngModel)]="userObj.basicPay"
+            name="basicPay">
+          <div class="text-danger">
+            <span *ngIf="sal.errors?.['required'] && (sal.touched || form.submitted)">This is required.</span>
+            <span *ngIf="sal.errors?.['min'] && (sal.touched || form.submitted)">Minimum is 5000.</span>
+            <span *ngIf="sal.errors?.['max'] && (sal.touched || form.submitted)">Maximum is 50000.</span>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label>Needs Transportation?</label>
+          <div class="switch-wrap" style="width:fit-content;">
+            <label class="switch">
+              <input type="checkbox" name="needTransportation">
+              <span class="slider"></span>
+            </label>
+            <span style="font-size:14px;color:#38406b;">Yes, provide transportation</span>
+          </div>
+        </div>
+
+        <div class="section-title">Account Setup</div>
+
+        <div class="field full">
+          <label>Username</label>
+          <input type="text" required maxlength="15" #username="ngModel" [(ngModel)]="userObj.username" name="username">
+          <div class="text-danger">
+            <span *ngIf="username.errors?.['required'] && (username.touched || form.submitted)">This is required.</span>
+            <span *ngIf="username.errors?.['maxlength'] && (username.touched || form.submitted)">Max 15 char required.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" name="password" required
+            pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$" #pswd="ngModel"
+            [(ngModel)]="userObj.password">
+          <div class="text-danger">
+            <span *ngIf="pswd.errors?.['required'] && (pswd.touched || pswd.dirty || form.submitted)">Password is required.</span>
+            <span *ngIf="pswd.errors?.['pattern'] &&  (pswd.touched || form.submitted)">
+              Use at least 6 characters with an upper-case letter, a lower-case letter, a number and a special
+              character.
+            </span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password" name="confirmPassword" required #confirmPaswd="ngModel"
+            [(ngModel)]="userObj.confirmPassword">
+          <div class="text-danger">
+            <span *ngIf="confirmPaswd.errors?.['required'] && (confirmPaswd.touched || form.submitted)">Confirm password is required.</span>
+            <span *ngIf="userObj.confirmPassword && !passwordsMatch()">Passwords do not match.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">Register Employee</button>
+      </div>
+    </form>
+    <div *ngIf="submittedData">
+      <h3>Submitted Data</h3>
+      <pre>{{ submittedData | json }}</pre>
+    </div>
+  </div>
+</div>

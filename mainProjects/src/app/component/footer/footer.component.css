@@ -1,0 +1,46 @@
+:host {
+  --primary: #723a52;
+  --primary-dark: #4f2537;
+  --accent: #d9a9bd;
+
+  display: block;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.site-footer {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #e3ccd8;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(217, 169, 189, 0.3);
+}
+
+.footer-copy {
+  color: #e3ccd8;
+}
+
+.footer-link {
+  color: #e3ccd8;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+}
+
+/* social icons */
+.site-footer .text-co {
+  color: var(--accent);
+  transition: color 0.3s;
+}
+
+.social-link:hover .text-co {
+  color: #fff;
+}
+
+/* kept from your original file (used by the commented-out block) */
+.icon-people {
+  font-size: 3rem;
+}

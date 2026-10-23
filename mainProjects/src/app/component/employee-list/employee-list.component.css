@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap");
+
+:host {
+  --primary: #723a52;
+  --primary-dark: #4f2537;
+  --accent: #d9a9bd;
+
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8f0f4, #efe2e9);
+  font-family: "Inter", Arial, sans-serif;
+}
+
+/* Banner (same as About Us page) */
+.page-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 60px 20px 50px;
+  text-align: center;
+}
+.page-header h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.page-header p {
+  color: #e3ccd8;
+  font-size: 16px;
+  margin: 0;
+}
+.underline {
+  width: 50px;
+  height: 2px;
+  background: var(--accent);
+  margin: 18px auto 0;
+}
+
+/* Cards and pager (your original rules, unchanged) */
+.list-content {
+  padding: 32px 24px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 28px;
+  justify-items: center;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.pager {
+  display: flex; justify-content: center; align-items: center;
+  gap: 16px; margin: 32px 0 8px;
+}
+.pager button {
+  border: none; cursor: pointer;
+  padding: 10px 22px; border-radius: 999px;
+  font-weight: 600; color: #fff;
+  background: linear-gradient(90deg, #9a5a74, #723a52);
+  transition: transform .15s, opacity .15s;
+}
+.pager button:hover:not(:disabled) { transform: translateY(-2px); }
+.pager button:disabled { opacity: .4; cursor: not-allowed; }
+.pager span { font-weight: 600; color: #5e3a4b; }

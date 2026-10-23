@@ -1,0 +1,28 @@
+<section class="hero">
+  <p class="eyebrow">WELCOME</p>
+  <h1>Track Your Work, <span>Simply</span></h1>
+  <p class="sub">Log your hours, review your projects, and stay on top of your work.</p>
+  <div class="underline"></div>
+</section>
+
+<section class="content">
+  <div class="intro">
+    <h2>What would you like to do?</h2>
+    <div class="underline small"></div>
+
+    @if (!isLoggedIn) {
+      <p class="note">You are browsing as a guest. Log in to see more.</p>
+    }
+  </div>
+
+  <div class="cards">
+    @for (card of visibleCards; track card.route) {
+      <a class="card" [routerLink]="card.route">
+        <div class="icon">{{ card.icon }}</div>
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.text }}</p>
+        <span class="go">Open →</span>
+      </a>
+    }
+  </div>
+</section>
