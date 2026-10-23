@@ -21,7 +21,7 @@ export class LoginService {
   ];
 
 
-  apiurl: string = "http://localhost:5049/api/Account/";
+  apiurl: string = "https://employeeregportalbe-1.onrender.com/api/Account/";
   //http://localhost:5049/api/Account/api/RefreshToken
   constructor(private http: HttpClient) {
 
